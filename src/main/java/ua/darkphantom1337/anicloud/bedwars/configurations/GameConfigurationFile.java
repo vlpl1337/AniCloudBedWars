@@ -16,7 +16,7 @@ public class GameConfigurationFile extends DarkYAMLFileAPI {
     }
 
     @Override
-    public void firstFill() {
+    public void onFirstFill() {
         getFileConfiguration().set(getPlugin().getName(), "GameName: " + getFileName().split("_")[1] + " || Author: DarkPhantom1337");
         setString("ArenaName", "[§a§lGAME$" + DarkYAMLFileAPI.getRandomID(4) + "]");
         setString("ArenaDescription", "[§a§lGAME_Description$" + DarkYAMLFileAPI.getRandomID(4) + "]");

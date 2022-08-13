@@ -11,7 +11,7 @@ public class GlobalGameConfigurationFile extends DarkYAMLFileAPI {
     }
 
     @Override
-    public void firstFill() {
+    public void onFirstFill() {
         getFileConfiguration().set(getPlugin().getName(), "Filename: " + getFileName() + " || Author: DarkPhantom1337");
         setString("GamePrefix", "[§a§lAniCloudBedWars-GAME]");
         for (AniCloudBedWarsTeamColor teamColor : AniCloudBedWarsTeamColor.values()){

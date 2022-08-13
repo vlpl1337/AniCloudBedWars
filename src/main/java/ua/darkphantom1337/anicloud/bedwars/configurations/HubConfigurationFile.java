@@ -10,7 +10,7 @@ public class HubConfigurationFile extends DarkYAMLFileAPI {
     }
 
     @Override
-    public void firstFill() {
+    public void onFirstFill() {
         getFileConfiguration().set(getPlugin().getName(), "Filename: " + getFileName() + " || Author: DarkPhantom1337");
         setString("HubPrefix", "[§a§lAniCloudBedWars-HUB]");
         setString("HubJoinMessage", "§aМы ради приветствовать тебя на AniCloudBedWars.");

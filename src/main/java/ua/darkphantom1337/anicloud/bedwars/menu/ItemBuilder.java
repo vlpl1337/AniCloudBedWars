@@ -1,4 +1,4 @@
-package ua.darkphantom1337.anicloud.bedwars.menu.api.serializers;
+package ua.darkphantom1337.anicloud.bedwars.menu;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;

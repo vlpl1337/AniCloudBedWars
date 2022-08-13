@@ -13,7 +13,7 @@ public class GlobalConfigurationFile extends DarkYAMLFileAPI {
     }
 
     @Override
-    public void firstFill() {
+    public void onFirstFill() {
         getFileConfiguration().set(getPlugin().getName(), "Filename: " + getFileName() + " || Author: DarkPhantom1337");
         setString("ServerName", "NOT-CONFIGURED-BEDWARS");
         setString("WorkType", WorkType.UNSPECIFIED.name());

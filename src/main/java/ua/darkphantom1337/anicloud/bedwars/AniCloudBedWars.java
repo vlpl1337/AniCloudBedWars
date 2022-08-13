@@ -1,6 +1,5 @@
 package ua.darkphantom1337.anicloud.bedwars;
 
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import ua.darkphantom1337.anicloud.bedwars.commands.ACBWCommand;
@@ -14,8 +13,18 @@ import ua.darkphantom1337.anicloud.bedwars.entitys.AniCloudBedWarsGame;
 import ua.darkphantom1337.anicloud.bedwars.enums.AniCloudBedWarsGameStatus;
 import ua.darkphantom1337.anicloud.bedwars.enums.WorkStatus;
 import ua.darkphantom1337.anicloud.bedwars.enums.WorkType;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IAnnotatedMethodListener;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuCreator;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuPatternContainer;
+import ua.darkphantom1337.anicloud.bedwars.menu.actions.SelectTeamMenuButtons;
+import ua.darkphantom1337.anicloud.bedwars.menu.api.MenuCreator;
+import ua.darkphantom1337.anicloud.bedwars.menu.api.MenuPatternContainer;
+import ua.darkphantom1337.anicloud.bedwars.menu.api.MethodWidgetListener;
+import ua.darkphantom1337.anicloud.bedwars.menu.configs.SelectTeamMenuConfig;
+import ua.darkphantom1337.anicloud.bedwars.menu.patterns.SelectTeamMenuPattern;
 import ua.darkphantom1337.anicloud.bedwars.messages.HubMessageModule;
 
+import java.io.File;
 import java.util.List;
 import java.util.Random;
 
@@ -94,6 +103,7 @@ public class AniCloudBedWars extends JavaPlugin {
         setWorkStatus(WorkStatus.ENABLING);
         getModuleController().enableAllModules();
         getCommand("acbw").setExecutor(new ACBWCommand());
+        initAllMenu();
         if (workType.equals(WorkType.HUB)) {
             info("Plugin work type: HUB. Creating and configuring games on this server is not possible.");
             hubController = new HubController(inst());
@@ -128,7 +138,8 @@ public class AniCloudBedWars extends JavaPlugin {
                 info("GameController successfully enabled.");
                /* gameController.getGameConfigurationFile("game1337").setLocation("Test.Loc", Bukkit.getWorlds().get(0).getSpawnLocation());
                 info(gameController.getGameConfigurationFile("game1337").getLocation("Test.Loc").toString());
-            */} else {
+            */
+            } else {
                 error("GameController not enabled. Error printed...");
                 this.setEnabled(false);
             }
@@ -161,7 +172,7 @@ public class AniCloudBedWars extends JavaPlugin {
                 AniCloudBedWarsGame currentGame = getGameController().getCurrentBedWarsGame();
                 if (currentGame == null || currentGame.getGameStatus().equals(AniCloudBedWarsGameStatus.DISABLED)) {
                     info("[AutoGameStarter] -> Game not running or disabled... I'm launching a new game, please wait.");
-                    if (getGamesID().size() == 1){
+                    if (getGamesID().size() == 1) {
                         getGameController()
                                 .startAniCloudBedWarsGame(getGamesID()
                                         .get(0));
@@ -184,6 +195,19 @@ public class AniCloudBedWars extends JavaPlugin {
         info("Disabling AniCloudBedWars plugin, please wait. by DarkPhantom1337, 2022.");
         setWorkStatus(WorkStatus.DISABLING);
         getModuleController().disableAllModules();
+    }
+
+    public void initAllMenu() {
+        IAnnotatedMethodListener methodListener = new MethodWidgetListener();
+        IMenuPatternContainer menuPatternContainer = new MenuPatternContainer();
+        IMenuCreator menuCreator = new MenuCreator(methodListener, menuPatternContainer);
+        SelectTeamMenuConfig selectTeamMenuConfig
+                = new SelectTeamMenuConfig(this, "select_team_menu_config", new File("plugins/AniCloudBedWars/menu_configs"));
+        SelectTeamMenuButtons selectTeamMenuButtons
+                = new SelectTeamMenuButtons(menuCreator);
+        SelectTeamMenuPattern selectTeamMenuPattern
+                = new SelectTeamMenuPattern(menuCreator, selectTeamMenuConfig, selectTeamMenuButtons);
+        menuPatternContainer.addPattern(selectTeamMenuPattern);
     }
 
     public void info(String message) {

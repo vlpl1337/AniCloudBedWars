@@ -1,4 +1,4 @@
-package ua.darkphantom1337.anicloud.bedwars.interfaces.menu.container;
+package ua.darkphantom1337.anicloud.bedwars.interfaces.menu;
 
 public interface IClassContainer<T> {
 

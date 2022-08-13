@@ -1,8 +1,8 @@
-package ua.darkphantom1337.anicloud.bedwars.menu.api.widget;
+package ua.darkphantom1337.anicloud.bedwars.menu.api;
 
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.widget.IWidget;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IWidget;
 
 import java.util.Objects;
 

@@ -1,9 +1,8 @@
-package ua.darkphantom1337.anicloud.bedwars.menu.api.creator;
+package ua.darkphantom1337.anicloud.bedwars.menu.api;
 
-import net.lollipopmc.creativemode.interfaces.menu.annotation.reflect.IAnnotatedMethodListener;
-import net.lollipopmc.creativemode.interfaces.menu.container.IMenuPatternContainer;
-import net.lollipopmc.creativemode.interfaces.menu.creator.IMenuCreator;
-
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IAnnotatedMethodListener;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuCreator;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuPatternContainer;
 
 public class MenuCreator implements IMenuCreator {
 

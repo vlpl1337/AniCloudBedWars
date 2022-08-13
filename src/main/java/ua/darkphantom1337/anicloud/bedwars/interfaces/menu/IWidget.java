@@ -1,4 +1,4 @@
-package ua.darkphantom1337.anicloud.bedwars.interfaces.menu.widget;
+package ua.darkphantom1337.anicloud.bedwars.interfaces.menu;
 
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;

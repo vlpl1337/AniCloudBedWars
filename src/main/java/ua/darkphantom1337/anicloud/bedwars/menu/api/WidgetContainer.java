@@ -1,4 +1,4 @@
-package ua.darkphantom1337.anicloud.bedwars.menu.api.widget;
+package ua.darkphantom1337.anicloud.bedwars.menu.api;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -6,14 +6,12 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.container.IWidgetContainer;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.widget.IWidget;
-import ua.darkphantom1337.anicloud.bedwars.utils.StreamUtils;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IWidget;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IWidgetContainer;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
-
 
 public abstract class WidgetContainer implements IWidgetContainer {
 
@@ -101,13 +99,13 @@ public abstract class WidgetContainer implements IWidgetContainer {
         this.title = title;
     }
 
-    public void placeItemMap(ItemStack[] itemMap) {
-        Arrays.stream(itemMap).forEach(StreamUtils.withCounter(((integer, itemStack) -> {
-            if (itemStack == null) return;
-            IWidget widget = getWidget(integer);
-            widget.setRawItem(itemStack);
-            setWidget(integer, widget);
-        })));
+    @Override
+    public void placeItemMap(HashMap<Integer, ItemStack> itemMap) {
+        itemMap.keySet().forEach(slot -> {
+            IWidget widget = getWidget(slot);
+            widget.setRawItem(itemMap.getOrDefault(slot, new ItemStack(Material.AIR)));
+            setWidget(slot, widget);
+        });
     }
 
     @Override

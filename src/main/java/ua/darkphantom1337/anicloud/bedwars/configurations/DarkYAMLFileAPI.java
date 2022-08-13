@@ -77,7 +77,7 @@ public class DarkYAMLFileAPI {
                 file.createNewFile();
                 fileConfiguration = YamlConfiguration.loadConfiguration(file);
                 System.out.println("[DarkYAMLFileAPI] -> File: " + filename + " ID: " + getFileID() + " created and loaded.");
-                firstFill();
+                onFirstFill();
                 return;
             } catch (IOException localIOException) {
                 System.out.println("Error in creating file " + filename + "!");
@@ -116,6 +116,7 @@ public class DarkYAMLFileAPI {
     public final void saveFileConfiguration() {
         try {
             fileConfiguration.save(file);
+            onFileSave(file, fileConfiguration);
         } catch (IOException localIOException) {
             System.out.println("Error in saving file " + filename + "!");
         }
@@ -193,7 +194,7 @@ public class DarkYAMLFileAPI {
         return this.filename;
     }
 
-    public void firstFill() {
+    public void onFirstFill() {
         getFileConfiguration().set(pluginname, "Filename: " + filename + " || Author: " + author);
         saveFileConfiguration();
         System.out.println("[DarkYAMLFileAPI] -> File " + filename + " successfully first filled!");
@@ -252,6 +253,10 @@ public class DarkYAMLFileAPI {
      * PUBLIC Actions METHODS
      * by DarkPhantom1337, 2021
      */
+
+    public void onFileSave(File file, FileConfiguration fileConfiguration) {
+        System.out.println("[DarkYAMLFileAPI] -> File: " + filename + " ID: " + getFileID() + " saved.");
+    }
 
     public void onFileReload(File file, FileConfiguration fileConfiguration) {
         System.out.println("[DarkYAMLFileAPI] -> File: " + filename + " ID: " + getFileID() + " reloaded.");
@@ -340,6 +345,10 @@ public class DarkYAMLFileAPI {
 
     public final ItemStack getItemStack(String path) {
         return getFileConfiguration().getItemStack(path);
+    }
+
+    public final Boolean isSet(String path){
+        return getFileConfiguration().isSet(path);
     }
 
     /**

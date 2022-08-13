@@ -13,7 +13,7 @@ public class ShopFile extends DarkYAMLFileAPI {
     }
 
     @Override
-    public void firstFill() {
+    public void onFirstFill() {
         getFileConfiguration().set(getPlugin().getName(), "Filename: " + getFileName() + " || Author: DarkPhantom1337");
         setString("InventoryName", "§aBedWars in-game shop");
         setString("Categories", WorkType.HUB.name());

@@ -5,8 +5,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuPattern;
 import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IPlayerMenu;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.widget.IWidget;
-import ua.darkphantom1337.anicloud.bedwars.menu.api.widget.WidgetContainer;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IWidget;
 
 
 public class PlayerMenu extends WidgetContainer implements IPlayerMenu {

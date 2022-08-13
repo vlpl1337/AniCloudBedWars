@@ -1,10 +1,6 @@
-package ua.darkphantom1337.anicloud.bedwars.interfaces.menu.annotation.reflect;
-
+package ua.darkphantom1337.anicloud.bedwars.interfaces.menu;
 
 import org.bukkit.entity.Player;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IEventListener;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuPattern;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IPlayerMenu;
 
 import java.util.Collection;
 

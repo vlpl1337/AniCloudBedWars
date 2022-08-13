@@ -1,8 +1,7 @@
-package ua.darkphantom1337.anicloud.bedwars.menu.api.container;
+package ua.darkphantom1337.anicloud.bedwars.menu.api;
 
-import net.lollipopmc.creativemode.interfaces.menu.IMenuPattern;
-import net.lollipopmc.creativemode.interfaces.menu.container.IMenuPatternContainer;
-import net.lollipopmc.creativemode.storages.ClassContainer;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuPattern;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuPatternContainer;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,6 +19,7 @@ public class MenuPatternContainer extends ClassContainer<IMenuPattern> implement
     public void addPattern(Class<? extends IMenuPattern> clazz, IMenuPattern pattern) {
         container.put(clazz, pattern);
     }
+
     public void addPattern(IMenuPattern pattern) {
         container.put(pattern.getClass(), pattern);
     }

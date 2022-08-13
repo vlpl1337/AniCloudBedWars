@@ -1,7 +1,6 @@
-package ua.darkphantom1337.anicloud.bedwars.menu.api.container;
+package ua.darkphantom1337.anicloud.bedwars.menu.api;
 
-
-import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.container.IClassContainer;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IClassContainer;
 
 import java.util.Map;
 
@@ -22,8 +21,6 @@ public abstract class ClassContainer<T> implements IClassContainer<T> {
     public <E> boolean contains(Class<E> type) {
         return container.containsKey(type);
     }
-
-
 
 
 }

@@ -15,7 +15,7 @@ public class ItemConfigurationFile extends DarkYAMLFileAPI {
     }
 
     @Override
-    public void firstFill() {
+    public void onFirstFill() {
         getFileConfiguration().set(getPlugin().getName(), "Filename: " + getFileName() + " || Author: DarkPhantom1337");
         setItem("Item.SelectTeam", getItem("§eВыбор команды", new ArrayList<String>(), Material.CHEST, 1337, 1));
         setItem("Item.ExitGame", getItem("§eВыход", new ArrayList<String>(), Material.RED_BED, 1338, 1));

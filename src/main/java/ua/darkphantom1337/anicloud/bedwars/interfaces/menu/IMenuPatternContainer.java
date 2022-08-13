@@ -1,13 +1,10 @@
-package ua.darkphantom1337.anicloud.bedwars.interfaces.menu.container;
+package ua.darkphantom1337.anicloud.bedwars.interfaces.menu;
 
-
-import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuPattern;
 
 public interface IMenuPatternContainer extends IClassContainer<IMenuPattern> {
 
     default <T extends IMenuPattern> T pattern(Class<T> type) {
-        if(contains(type)) return get(type);
-       // SkyWarsPlugin.logger().warning(type.getName() + " this pattern class not contains in container");
+        if (contains(type)) return get(type);
         return null;
     }
 
