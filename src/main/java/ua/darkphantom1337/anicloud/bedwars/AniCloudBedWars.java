@@ -10,9 +10,10 @@ import ua.darkphantom1337.anicloud.bedwars.controllers.GameController;
 import ua.darkphantom1337.anicloud.bedwars.controllers.HubController;
 import ua.darkphantom1337.anicloud.bedwars.controllers.ModuleController;
 import ua.darkphantom1337.anicloud.bedwars.entitys.AniCloudBedWarsGame;
-import ua.darkphantom1337.anicloud.bedwars.enums.AniCloudBedWarsGameStatus;
+import ua.darkphantom1337.anicloud.bedwars.enums.BedWarsGameStatus;
 import ua.darkphantom1337.anicloud.bedwars.enums.WorkStatus;
 import ua.darkphantom1337.anicloud.bedwars.enums.WorkType;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.IBedWarsGame;
 import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IAnnotatedMethodListener;
 import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuCreator;
 import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuPatternContainer;
@@ -25,6 +26,7 @@ import ua.darkphantom1337.anicloud.bedwars.menu.patterns.SelectTeamMenuPattern;
 import ua.darkphantom1337.anicloud.bedwars.messages.HubMessageModule;
 
 import java.io.File;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
 
@@ -55,6 +57,8 @@ public class AniCloudBedWars extends JavaPlugin {
 
     private ConfigurationsModule configurationsModule;
     private HubMessageModule hubMessageModule;
+
+    private HashMap<String, IBedWarsGame> currentGames = new HashMap<>();
 
     public static AniCloudBedWars getInstance() {
         return aniCloudBedWars;
@@ -170,7 +174,7 @@ public class AniCloudBedWars extends JavaPlugin {
                     return;
                 }
                 AniCloudBedWarsGame currentGame = getGameController().getCurrentBedWarsGame();
-                if (currentGame == null || currentGame.getGameStatus().equals(AniCloudBedWarsGameStatus.DISABLED)) {
+                if (currentGame == null || currentGame.getGameStatus().equals(BedWarsGameStatus.DISABLED)) {
                     info("[AutoGameStarter] -> Game not running or disabled... I'm launching a new game, please wait.");
                     if (getGamesID().size() == 1) {
                         getGameController()
@@ -265,6 +269,14 @@ public class AniCloudBedWars extends JavaPlugin {
 
     public GameConfigurationFile getGameData(String gameID) {
         return new GameConfigurationFile(this, gameID);
+    }
+
+    public IBedWarsGame getCurrentGame(String uniqueGameID){
+        return currentGames.getOrDefault(uniqueGameID, null);
+    }
+
+    public List<IBedWarsGame> getCurrentGames(){
+        return currentGames.values().stream().toList();
     }
 
 

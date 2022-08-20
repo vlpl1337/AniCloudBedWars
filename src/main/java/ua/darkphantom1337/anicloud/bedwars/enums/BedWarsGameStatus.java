@@ -1,6 +1,6 @@
 package ua.darkphantom1337.anicloud.bedwars.enums;
 
-public enum AniCloudBedWarsGameStatus {
+public enum BedWarsGameStatus {
 
     LOADING(""),
     ENABLING(""),
@@ -16,7 +16,7 @@ public enum AniCloudBedWarsGameStatus {
 
     private String textStatus;
 
-    AniCloudBedWarsGameStatus(String textStatus) {
+    BedWarsGameStatus(String textStatus) {
         this.textStatus = textStatus;
     }
 

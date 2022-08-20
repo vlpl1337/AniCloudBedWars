@@ -2,7 +2,7 @@ package ua.darkphantom1337.anicloud.bedwars.enums;
 
 import ua.darkphantom1337.anicloud.bedwars.AniCloudBedWars;
 
-public enum AniCloudBedWarsTeamColor {
+public enum BedWarsTeamColor {
 
     BLACK,
     WHITE,
@@ -24,5 +24,6 @@ public enum AniCloudBedWarsTeamColor {
     public String getTeamName(){
         return AniCloudBedWars.getInstance().getConfigurationsModule().getGlobalGameConfigurationFile().getSValue("Team." + this.name() + ".Name");
     }
+
 
 }

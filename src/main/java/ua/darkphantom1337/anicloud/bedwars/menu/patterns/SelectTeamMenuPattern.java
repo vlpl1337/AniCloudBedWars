@@ -12,6 +12,7 @@ import ua.darkphantom1337.anicloud.bedwars.menu.api.AbstractMenuPattern;
 import ua.darkphantom1337.anicloud.bedwars.menu.configs.SelectTeamMenuConfig;
 
 import java.util.HashMap;
+import java.util.List;
 
 
 public class SelectTeamMenuPattern extends AbstractMenuPattern {
@@ -33,10 +34,11 @@ public class SelectTeamMenuPattern extends AbstractMenuPattern {
     @Override
     public IPlayerMenu createMenu(Player player) {
         IPlayerMenu playerMenu = super.createMenu(player);
+
         /**
          * Обработка не статического функционала
          */
-
+        // Здесь можно создать меню если для его открытия не нужны никакие дополнительные параметры.
         /**
          * Обработка статического функционала
          */
@@ -49,6 +51,11 @@ public class SelectTeamMenuPattern extends AbstractMenuPattern {
                 selectTeamMenuButtons.performOtherAction(sf.getFunctionalActions());
         });
         return playerMenu;
+    }
+
+    @Override
+    public IPlayerMenu createMenuWithParameter(Player player, List<String> parameters) {
+        return null;
     }
 
     @Override

@@ -1,19 +1,17 @@
-package ua.darkphantom1337.anicloud.bedwars.entitys;
+package ua.darkphantom1337.anicloud.bedwars.entities.team;
 
 import org.bukkit.Location;
-import ua.darkphantom1337.anicloud.bedwars.enums.AniCloudBedWarsResource;
-import ua.darkphantom1337.anicloud.bedwars.enums.AniCloudBedWarsTeamColor;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class ACBWTeamResourceSpawnLocation {
+public class TeamResourceLocations {
 
     private AniCloudBedWarsTeamColor teamColor;
     private HashMap<AniCloudBedWarsResource, Location> resourceSpawnLocation;
 
-    public ACBWTeamResourceSpawnLocation(AniCloudBedWarsTeamColor teamColor) {
+    public TeamResourceLocations(AniCloudBedWarsTeamColor teamColor) {
         this.teamColor = teamColor;
         resourceSpawnLocation = new HashMap<AniCloudBedWarsResource, Location>();
     }

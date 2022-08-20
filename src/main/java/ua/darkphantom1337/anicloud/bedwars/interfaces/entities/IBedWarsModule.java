@@ -1,8 +1,8 @@
-package ua.darkphantom1337.anicloud.bedwars.interfaces;
+package ua.darkphantom1337.anicloud.bedwars.interfaces.entities;
 
 import ua.darkphantom1337.anicloud.bedwars.AniCloudBedWars;
 
-public interface AniCloudBedWarsModule {
+public interface IBedWarsModule {
 
     String getModuleName();
 

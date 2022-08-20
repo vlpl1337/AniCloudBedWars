@@ -4,7 +4,9 @@ public enum FunctionalActions {
 
     CLOSE_INVENTORY(""),
     BACK_TO_HUB("/hub"),
-    RUN_COMMAND("/");
+    RUN_COMMAND("/"),
+    JOIN_TO_TEAM("TeamName"),
+    QUIT_FROM_TEAM("TeamName");
 
     private String description;
 

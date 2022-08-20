@@ -2,6 +2,7 @@ package ua.darkphantom1337.anicloud.bedwars.enums;
 
 import org.bukkit.Material;
 import ua.darkphantom1337.anicloud.bedwars.entitys.ACBWItem;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.team.ITeamSpawnLocation;
 
 import java.util.List;
 
@@ -17,8 +18,9 @@ public enum ShopCategory {
 
     private String textStatus;
 
-    ShopCategory(String name, List<String> lore, Material material, List<ACBWItem> categoryItems) {
+    ShopCategory(String name, List<String> lore, Material material, List<> categoryItems) {
         // this.textStatus = textStatus;
+        LocationType lc = LocationType.UPGRADE_SHOP_SPAWN;
     }
     /*
 

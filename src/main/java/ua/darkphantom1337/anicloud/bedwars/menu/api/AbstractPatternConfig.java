@@ -13,6 +13,9 @@ import java.util.List;
 
 public abstract class AbstractPatternConfig<T extends DarkYAMLFileAPI> extends DarkYAMLFileAPI {
 
+    /**
+     * CONSTRUCTORS
+     */
 
     public AbstractPatternConfig(Plugin plugin, String fileName, String path) {
         super(plugin, fileName, path);
@@ -21,6 +24,10 @@ public abstract class AbstractPatternConfig<T extends DarkYAMLFileAPI> extends D
     public AbstractPatternConfig(Plugin plugin, String fileName, File path) {
         super(plugin, fileName, path);
     }
+
+    /**
+     * GET METHODS
+     */
 
     public final Component getComponentTitle() {
         return Component.text(getString("InventorySettings.Title"));
@@ -34,15 +41,20 @@ public abstract class AbstractPatternConfig<T extends DarkYAMLFileAPI> extends D
         return getInt("InventorySettings.Size");
     }
 
-    public HashMap<Integer, ItemStack> getItemMap() {
+    public final HashMap<Integer, ItemStack> getItemMap() {
         HashMap<Integer, ItemStack> itemMap = new HashMap<>();
-        for (int slot = 0; slot < getSize(); slot++)
-            if (isSet("Inventory.Items." + slot + ".Item"))
-                itemMap.put(slot, getItemStack("Inventory.Items." + slot + ".Item"));
+        int slot = 0;
+        for (String inventoryLine : getVisualInventoryMap()) {
+            for (char symbol : inventoryLine.toCharArray()) {
+                if (symbol != ' ')
+                    itemMap.put(slot, getItemStack("Inventory.Items." + symbol + ".Item"));
+                slot++;
+            }
+        }
         return itemMap;
     }
 
-    public HashMap<SelectTeamMenuConfig.StaticFunctional, Integer> getAllStaticFunctional() {
+    public final HashMap<SelectTeamMenuConfig.StaticFunctional, Integer> getAllStaticFunctional() {
         List<String> allStaticFunctionalList = getStringList("StaticFunctional");
         HashMap<SelectTeamMenuConfig.StaticFunctional, Integer> allStaticFunctional = new HashMap<>();
         allStaticFunctionalList.forEach(string -> {
@@ -52,6 +64,14 @@ public abstract class AbstractPatternConfig<T extends DarkYAMLFileAPI> extends D
         });
         return allStaticFunctional;
     }
+
+    public final List<String> getVisualInventoryMap() {
+        return getStringList("VisualInventoryMap");
+    }
+
+    /**
+     * VOID SET METHODS
+     */
 
     public void setTitle(String title) {
         setString("InventorySettings.Title", title);
@@ -69,8 +89,12 @@ public abstract class AbstractPatternConfig<T extends DarkYAMLFileAPI> extends D
         setStringList("StaticFunctional", allStaticFunctional);
     }
 
-    public void addItemStack(ItemStack item, Integer slot){
-        setItem("Inventory.Items." + slot + ".Item", item);
+    public void addItemStack(ItemStack item, char symbol) {
+        setItem("Inventory.Items." + symbol + ".Item", item);
+    }
+
+    public void setVisualInventoryMap(List<String> map) {
+        setStringList("VisualInventoryMap", map);
     }
 
 }
