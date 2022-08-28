@@ -25,7 +25,7 @@ public class ACBWCommand implements CommandExecutor {
                         String arenaSize = args[4], shopID = args[5], upgradeShopID = args[6];
                         String builderNames = args[7], teamAmount = args[8], teamSize = args[9];
                         String minPlayers = args[10];
-                        if (AniCloudBedWars.inst().getGamesID().contains(gameID)) {
+                        if (AniCloudBedWars.inst().getMapsID().contains(gameID)) {
                             player.sendMessage("§a-> Поле gameID уже сущевствует на данном сервере. Игра: " + gameID);
                             return true;
                         }

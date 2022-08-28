@@ -11,25 +11,30 @@ public class TeamBedLocation implements ITeamBedLocation {
 
     public TeamBedLocation(BedWarsTeamColor teamColor, Location location) {
         this.teamColor = teamColor;
-        bedLocation = location;
+        this.bedLocation = location;
     }
 
+    @Override
     public void setLocation(Location location) {
         bedLocation = location;
     }
 
+    @Override
     public Boolean isTeamBed(Location loc) {
         return bedLocation.equals(loc);
     }
 
+    @Override
     public BedWarsTeamColor getTeamColor() {
         return teamColor;
     }
 
+    @Override
     public Location getLocation() {
         return bedLocation;
     }
 
+    @Override
     public String getLString(Location location) {
         return location.getWorld() + ";" + location.getBlockX() + ";" + location.getBlockY() + ";" + location.getBlockZ();
     }

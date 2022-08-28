@@ -6,15 +6,19 @@ import java.util.UUID;
 
 public interface IBedWarsPlayer {
 
-   // void createBedWarsPlayer(UUID uuid);
-
     UUID getUUID();
 
     Player getBPlayer();
 
+    Boolean inGame();
 
+    Boolean isAliveInGame();
 
+    void setIsAliveInGame(Boolean isAliveInGame);
 
+    IBedWarsGame getCurrentGame();
+
+    void setCurrentGame(IBedWarsGame game);
 
 }
 

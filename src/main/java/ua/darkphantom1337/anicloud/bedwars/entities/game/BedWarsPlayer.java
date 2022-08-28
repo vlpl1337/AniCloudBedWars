@@ -2,6 +2,7 @@ package ua.darkphantom1337.anicloud.bedwars.entities.game;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.game.IBedWarsGame;
 import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.game.IBedWarsPlayer;
 
 import java.util.UUID;
@@ -10,30 +11,17 @@ public class BedWarsPlayer implements IBedWarsPlayer {
 
     private UUID playerUUID;
     private String currentGameID;
+    private Boolean isAliveInGame;
+    private Boolean inGame;
 
-    public BedWarsPlayer(UUID playerUUID) {
-        this.playerUUID = playerUUID;
+    private IBedWarsGame currentGame;
+
+    public BedWarsPlayer(UUID uuid) {
+        this.playerUUID = uuid;
+        this.currentGameID = "";
+        this.inGame = false;
+        this.isAliveInGame = false;
     }
-
-    public BedWarsPlayer(Player p) {
-        this.playerUUID = p.getUniqueId();
-    }
-
-    public BedWarsPlayer(String playerName) {
-        this.playerUUID = Bukkit.getPlayer(playerName).getUniqueId();
-    }
-
-    public Boolean joinToHub(){
-        return true;
-    }
-
-    public String getCurrentGameID(){
-        return currentGameID;
-    }
-
-    /**
-     * янгдюрэ мнбше лерндш
-     */
 
     @Override
     public UUID getUUID() {
@@ -44,4 +32,35 @@ public class BedWarsPlayer implements IBedWarsPlayer {
     public Player getBPlayer() {
         return Bukkit.getPlayer(playerUUID);
     }
+
+    @Override
+    public Boolean inGame() {
+        return currentGame == null ? false : currentGame.getAllGamePlayers(false).contains(this);
+    }
+
+    @Override
+    public Boolean isAliveInGame() {
+        return isAliveInGame;
+    }
+
+    @Override
+    public void setIsAliveInGame(Boolean isAliveInGame) {
+        this.isAliveInGame = isAliveInGame;
+    }
+
+    @Override
+    public IBedWarsGame getCurrentGame() {
+        return currentGame;
+    }
+
+    @Override
+    public void setCurrentGame(IBedWarsGame game) {
+        this.currentGame = game;
+    }
+
+    @Override
+    public String toString() {
+        return "BWPlayer/" + playerUUID;
+    }
+
 }

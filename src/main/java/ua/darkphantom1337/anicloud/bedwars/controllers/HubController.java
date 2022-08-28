@@ -7,8 +7,9 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import ua.darkphantom1337.anicloud.bedwars.AniCloudBedWars;
-import ua.darkphantom1337.anicloud.bedwars.entitys.AniCloudBedWarsPlayer;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.AniCloudBedWarsModule;
+import ua.darkphantom1337.anicloud.bedwars.entities.game.BedWarsPlayer;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.IBedWarsModule;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.game.IBedWarsPlayer;
 import ua.darkphantom1337.anicloud.bedwars.messages.HubMessageModule;
 
 import java.util.HashMap;
@@ -17,7 +18,7 @@ public class HubController implements Listener {
 
     private AniCloudBedWars aniCloudBedWars;
     private static HubController hubController;
-    private HashMap<String, AniCloudBedWarsModule> availableGames = new HashMap<>();
+    private HashMap<String, IBedWarsModule> availableGames = new HashMap<>();
     private static Boolean isEnabled = false;
 
     public HubController(AniCloudBedWars aniCloudBedWars) {
@@ -48,7 +49,7 @@ public class HubController implements Listener {
         return isEnabled;
     }
 
-    public HashMap<String, AniCloudBedWarsModule> getAvailableGames() {
+    public HashMap<String, IBedWarsModule> getAvailableGames() {
         return availableGames;
     }
 
@@ -63,19 +64,13 @@ public class HubController implements Listener {
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     public void onJoinToAniBedWarsHub(PlayerJoinEvent e) {
         Player p = e.getPlayer();
-        AniCloudBedWarsPlayer bedWarsPlayer = new AniCloudBedWarsPlayer(p);
-        if (bedWarsPlayer.joinToHub()) {
-            p.sendMessage(aniCloudBedWars.getHubPrefix() + HubMessageModule.getHubJoinMessage());
-            /**
-             * handle player hub join
-             */
-        } else {
-            p.sendMessage(aniCloudBedWars.getHubPrefix() + HubMessageModule.getHubJoinErrorMessage());
-            p.kickPlayer(HubMessageModule.getHubJoinErrorMessage());
-            /**
-             * handle player hub quit
-             */
-        }
-    }
+        IBedWarsPlayer bedWarsPlayer = new BedWarsPlayer(p.getUniqueId());
+        p.sendMessage(aniCloudBedWars.getHubPrefix() + HubMessageModule.getHubJoinMessage());
+        /**
+         * handle player hub join
+         */
 
+    }
 }
+
+

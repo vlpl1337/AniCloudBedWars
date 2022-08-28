@@ -2,10 +2,9 @@ package ua.darkphantom1337.anicloud.bedwars.messages;
 
 import ua.darkphantom1337.anicloud.bedwars.AniCloudBedWars;
 import ua.darkphantom1337.anicloud.bedwars.enums.WorkType;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.AniCloudBedWarsModule;
-import ua.darkphantom1337.anicloud.bedwars.inventoryes.InventoryActionType;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.IBedWarsModule;
 
-public class GameMessageModule implements AniCloudBedWarsModule {
+public class GameMessageModule implements IBedWarsModule {
 
     private AniCloudBedWars aniCloudBedWars;
 

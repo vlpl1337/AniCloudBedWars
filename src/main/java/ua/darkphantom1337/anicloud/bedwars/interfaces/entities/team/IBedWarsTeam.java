@@ -9,8 +9,6 @@ public interface IBedWarsTeam {
 
     BedWarsTeamColor getTeamColor();
 
-    void setTeamColor();
-
     List<IBedWarsPlayer> getTeamPlayers();
 
     void addTeamPlayer(IBedWarsPlayer player);
@@ -18,10 +16,6 @@ public interface IBedWarsTeam {
     void removeTeamPlayer(IBedWarsPlayer player);
 
     List<IBedWarsPlayer> getAliveTeamPlayers();
-
-    void addAliveTeamPlayer(IBedWarsPlayer player);
-
-    void removeAliveTeamPlayer(IBedWarsPlayer player);
 
     Boolean isBrokenBed();
 

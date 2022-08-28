@@ -3,7 +3,7 @@ package ua.darkphantom1337.anicloud.bedwars.controllers;
 import ua.darkphantom1337.anicloud.bedwars.AniCloudBedWars;
 import ua.darkphantom1337.anicloud.bedwars.configurations.ConfigurationsModule;
 import ua.darkphantom1337.anicloud.bedwars.enums.ModuleNames;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.AniCloudBedWarsModule;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.IBedWarsModule;
 import ua.darkphantom1337.anicloud.bedwars.messages.GameMessageModule;
 import ua.darkphantom1337.anicloud.bedwars.messages.HubMessageModule;
 
@@ -13,7 +13,7 @@ public class ModuleController {
 
     private AniCloudBedWars aniCloudBedWars;
     private static ModuleController moduleController;
-    private HashMap<String, AniCloudBedWarsModule> allModules = new HashMap<>();
+    private HashMap<String, IBedWarsModule> allModules = new HashMap<>();
 
     public ModuleController(AniCloudBedWars aniCloudBedWars) {
         this.aniCloudBedWars = aniCloudBedWars;
@@ -56,7 +56,7 @@ public class ModuleController {
         allModules.values().forEach(module -> module.onDisable());
     }
 
-    public AniCloudBedWarsModule getModule(ModuleNames moduleName){
+    public IBedWarsModule getModule(ModuleNames moduleName){
         return allModules.get(moduleName.name());
     }
 

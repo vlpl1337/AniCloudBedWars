@@ -2,8 +2,8 @@ package ua.darkphantom1337.anicloud.bedwars.configurations;
 
 import org.bukkit.Location;
 import org.bukkit.plugin.Plugin;
-import ua.darkphantom1337.anicloud.bedwars.enums.AniCloudBedWarsResource;
-import ua.darkphantom1337.anicloud.bedwars.enums.AniCloudBedWarsTeamColor;
+import ua.darkphantom1337.anicloud.bedwars.enums.BedWarsResource;
+import ua.darkphantom1337.anicloud.bedwars.enums.BedWarsTeamColor;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -34,8 +34,8 @@ public class GameConfigurationFile extends DarkYAMLFileAPI {
         setString("ArenaWaitSpawnLoc", "world;-1337;66;+1337");
         setString("ArenaCenter", "world;-1337;66;+1337");
         setStringList("BuildersNames", new ArrayList<String>());
-        setStringList("AvailableResources", Arrays.stream(AniCloudBedWarsResource.values()).map(res -> res.name()).collect(Collectors.toList()));
-        setStringList("AvailableTeamColors", Arrays.stream(AniCloudBedWarsTeamColor.values()).map(res -> res.name()).collect(Collectors.toList()));
+        setStringList("AvailableResources", Arrays.stream(BedWarsResource.values()).map(res -> res.name()).collect(Collectors.toList()));
+        setStringList("AvailableTeamColors", Arrays.stream(BedWarsTeamColor.values()).map(res -> res.name()).collect(Collectors.toList()));
         setString("ShopID", "default");
         setString("UpgradeShopID", "default");
         saveFileConfiguration();

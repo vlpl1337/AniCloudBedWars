@@ -1,88 +1,40 @@
 package ua.darkphantom1337.anicloud.bedwars.interfaces.entities.game;
 
 import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import ua.darkphantom1337.anicloud.bedwars.AniCloudBedWars;
-import ua.darkphantom1337.anicloud.bedwars.enums.*;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.team.ITeamSpawnLocation;
+import ua.darkphantom1337.anicloud.bedwars.enums.BedWarsGameStatus;
+import ua.darkphantom1337.anicloud.bedwars.enums.GameType;
+import ua.darkphantom1337.anicloud.bedwars.enums.OperationResult;
 
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 
 public interface IBedWarsGame {
 
-    /**
-     * General settings
-     */
+    void startGame(String gameStartInitiator);
 
-    String getID();
+    String getGameID();
 
-    IGameMap getMap();
+    List<IBedWarsPlayer> getJoinedPlayers();
+
+    List<IBedWarsPlayer> getAllGamePlayers(Boolean isAlive);
+
+    IGameMap getGameMap();
+
+    GameType getGameType();
+
+    IGameLocation getGameLocation();
 
     BedWarsGameStatus getGameStatus();
 
     void setGameStatus(BedWarsGameStatus gameStatus);
 
-    GameType getGameType();
+    void initializeGameStartMin();
 
-    List<BedWarsResource> getAvailableResources();
+    void initializeGameStartMax();
 
-    List<BedWarsTeamColor> getAvailableTeamColors();
+    void initializeDeathMatchStart();
 
-    Integer getMinPlayers();
-
-    Integer getMaxPlayers();
-
-    Integer getTimeToStartGameMin();
-
-    Integer getTimeToStartGameMax();
-
-    Integer getMaxInGameTime();
-
-    Integer getTimeToDeathMatch();
-
-    Integer getDeathMatchFloorY();
-
-    Integer getDeathMatchCeilingY();
-
-    Integer getArenaSize();
-
-    Location getArenaCenter();
-
-    /**
-     * Team settings
-     */
-
-    Integer getTeamAmount();
-
-    Integer getSurvivingTeamAmount();
-
-    Integer getTeamSize();
-
-    List<ITeamSpawnLocation> getTeamsSpawnLocation();
-
-    List<String> getBuilderNames();
-
-    Integer getSurvivingPlayersAmount();
-
-    List<IBedWarsPlayer> getAllPlayersInGame();
-
-    List<IBedWarsPlayer> getSurvivingPlayers();
-
-    OperationResult joinToGame(IBedWarsPlayer player);
-
-    OperationResult quitFromGame(IBedWarsPlayer player);
-
-    Boolean kickOfTheGame(Player player, String cause);
-
-    Boolean hidePlayer(Player player);
-
-    Integer getAllPlayersAmount();
-
-    void setEnabled(Boolean enabled);
-
-    AniCloudBedWars getAniCloudBedWars();
+    void initializeEndGame();
 
     Date getStartedGameDate();
 
@@ -90,8 +42,29 @@ public interface IBedWarsGame {
 
     Date getEndGameDate();
 
-    String getWinnerName();
+    void setStartedGameDate(Date startedGameDate);
 
-    String getGameDataForBungee();
+    void setStartedDeathMatchDate(Date startedDeathMatchDate);
 
+    void setEndGameDate(Date endGameDate);
+
+    void onGameStart();
+
+    void onDeathMatchStart();
+
+    void onGameEnd();
+
+    void onKill(IBedWarsPlayer killer, IBedWarsPlayer victim);
+
+    void onBedBreak(IBedWarsPlayer breaker, Location bedLoc);
+
+    OperationResult quitFromGame(IBedWarsPlayer player);
+
+    Boolean kickOfTheGame(IBedWarsPlayer player, String cause);
+
+    OperationResult joinToGame(IBedWarsPlayer player);
+
+    void updatePlayersAmount();
+
+    OperationResult giveWaitStartGameItems(IBedWarsPlayer p);
 }

@@ -11,7 +11,7 @@ public interface ITeamResourceLocation {
 
     void addLocation(BedWarsResource resource, Location location);
 
-    Location getLocation(LocationType locationType);
+    Location getLocation(BedWarsResource resource);
 
     Boolean isTeamResourceLocation(Location loc);
 

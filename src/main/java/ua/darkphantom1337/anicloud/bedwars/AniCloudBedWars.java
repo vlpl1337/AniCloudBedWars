@@ -9,11 +9,10 @@ import ua.darkphantom1337.anicloud.bedwars.controllers.BasicController;
 import ua.darkphantom1337.anicloud.bedwars.controllers.GameController;
 import ua.darkphantom1337.anicloud.bedwars.controllers.HubController;
 import ua.darkphantom1337.anicloud.bedwars.controllers.ModuleController;
-import ua.darkphantom1337.anicloud.bedwars.entitys.AniCloudBedWarsGame;
 import ua.darkphantom1337.anicloud.bedwars.enums.BedWarsGameStatus;
 import ua.darkphantom1337.anicloud.bedwars.enums.WorkStatus;
 import ua.darkphantom1337.anicloud.bedwars.enums.WorkType;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.IBedWarsGame;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.game.IBedWarsGame;
 import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IAnnotatedMethodListener;
 import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuCreator;
 import ua.darkphantom1337.anicloud.bedwars.interfaces.menu.IMenuPatternContainer;
@@ -169,22 +168,22 @@ public class AniCloudBedWars extends JavaPlugin {
             @Override
             public void run() {
                 info("[AutoGameStarter] -> I'm looking for game sessions ...");
-                if (getGamesID().size() <= 0) {
+                if (getMapsID().size() <= 0) {
                     error("[AutoGameStarter] -> There are no customized games. Please setup game...");
                     return;
                 }
-                AniCloudBedWarsGame currentGame = getGameController().getCurrentBedWarsGame();
+                IBedWarsGame currentGame = getGameController().getCurrentBedWarsGame();
                 if (currentGame == null || currentGame.getGameStatus().equals(BedWarsGameStatus.DISABLED)) {
                     info("[AutoGameStarter] -> Game not running or disabled... I'm launching a new game, please wait.");
-                    if (getGamesID().size() == 1) {
+                    if (getMapsID().size() == 1) {
                         getGameController()
-                                .startAniCloudBedWarsGame(getGamesID()
+                                .startAniCloudBedWarsGame(getMapsID()
                                         .get(0));
                     } else {
                         getGameController()
-                                .startAniCloudBedWarsGame(getGamesID()
+                                .startAniCloudBedWarsGame(getMapsID()
                                         .get(new Random()
-                                                .nextInt(getGamesID().size() - 1)));
+                                                .nextInt(getMapsID().size() - 1)));
                     }
                 } else {
                     info("[AutoGameStarter] -> The game is already running ...");
@@ -263,7 +262,7 @@ public class AniCloudBedWars extends JavaPlugin {
         this.workType = workType;
     }
 
-    public List<String> getGamesID() {
+    public List<String> getMapsID() {
         return getConfigurationsModule().getGlobalConfigurationFile().getGamesID();
     }
 
@@ -271,11 +270,11 @@ public class AniCloudBedWars extends JavaPlugin {
         return new GameConfigurationFile(this, gameID);
     }
 
-    public IBedWarsGame getCurrentGame(String uniqueGameID){
+    public IBedWarsGame getCurrentGame(String uniqueGameID) {
         return currentGames.getOrDefault(uniqueGameID, null);
     }
 
-    public List<IBedWarsGame> getCurrentGames(){
+    public List<IBedWarsGame> getCurrentGames() {
         return currentGames.values().stream().toList();
     }
 

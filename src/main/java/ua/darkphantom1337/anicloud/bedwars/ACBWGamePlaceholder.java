@@ -2,8 +2,8 @@ package ua.darkphantom1337.anicloud.bedwars;
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.entity.Player;
-import ua.darkphantom1337.anicloud.bedwars.entitys.AniCloudBedWarsGame;
 import ua.darkphantom1337.anicloud.bedwars.enums.BedWarsGameStatus;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.game.IBedWarsGame;
 
 public class ACBWGamePlaceholder extends PlaceholderExpansion {
 
@@ -24,22 +24,17 @@ public class ACBWGamePlaceholder extends PlaceholderExpansion {
 
     @Override
     public String onPlaceholderRequest(Player player, String params) {
-        AniCloudBedWarsGame game = AniCloudBedWars.getInstance().getGameController().getCurrentBedWarsGame();
+        IBedWarsGame game = AniCloudBedWars.getInstance().getGameController().getCurrentBedWarsGame();
         if (params.equals("bossbar")){
             if (AniCloudBedWars.getInstance().getGameController().getCurrentBedWarsGame() != null) {
                 if (game.getGameStatus().equals(BedWarsGameStatus.WAIT_PLAYERS))
                     return "§eОжидание игроков...";
                 if (game.getGameStatus().equals(BedWarsGameStatus.STARTING_WAIT_PLAYERS))
-                    return "§eИгра начинается через " + game.getTimeToStartGame() + " с.";
+                    return "§eИгра начинается через  с.";
                 if (game.getGameStatus().equals(BedWarsGameStatus.STARTING))
-                    return "§eИгра начинается через " + game.getTimeToStartGame() + " с.";
+                    return "§eИгра начинается через "  + " с.";
             }
                 return "§7Игра идёт.";
-       }
-       int ln = Integer.parseInt(params.replace("l",""));
-        if (AniCloudBedWars.getInstance().getGameController().getCurrentBedWarsGame() != null){
-            if (ln <= game.getScoreboard().size()-1)
-                return game.getScoreboard().get(ln-1);
        }
        return null;
     }

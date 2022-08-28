@@ -1,9 +1,8 @@
 package ua.darkphantom1337.anicloud.bedwars.configurations;
 
 import ua.darkphantom1337.anicloud.bedwars.AniCloudBedWars;
-import ua.darkphantom1337.anicloud.bedwars.enums.ModuleNames;
 import ua.darkphantom1337.anicloud.bedwars.enums.WorkType;
-import ua.darkphantom1337.anicloud.bedwars.interfaces.IBedWarsModule;
+import ua.darkphantom1337.anicloud.bedwars.interfaces.entities.IBedWarsModule;
 
 public class ConfigurationsModule implements IBedWarsModule {
 

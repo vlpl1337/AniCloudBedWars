@@ -11,8 +11,7 @@ import ua.darkphantom1337.anicloud.bedwars.configurations.GameConfigurationFile;
 import ua.darkphantom1337.anicloud.bedwars.entities.game.BedWarsGame;
 import ua.darkphantom1337.anicloud.bedwars.entities.game.BedWarsGameSessionID;
 import ua.darkphantom1337.anicloud.bedwars.entities.game.BedWarsPlayer;
-import ua.darkphantom1337.anicloud.bedwars.entitys.AniCloudBedWarsGame;
-import ua.darkphantom1337.anicloud.bedwars.entitys.AniCloudBedWarsSessionID;
+import ua.darkphantom1337.anicloud.bedwars.entities.game.GameMap;
 import ua.darkphantom1337.anicloud.bedwars.enums.BedWarsGameStatus;
 import ua.darkphantom1337.anicloud.bedwars.enums.OperationResult;
 import ua.darkphantom1337.anicloud.bedwars.enums.WorkType;
@@ -74,6 +73,7 @@ public class GameController implements Listener {
     @EventHandler
     public void onJoinToBedWarsGame(PlayerJoinEvent e) {
         Player p = e.getPlayer();
+        IBedWarsPlayer bwPlayer = new BedWarsPlayer(p.getUniqueId());
         IBedWarsPlayer bedWarsPlayer = new BedWarsPlayer(p.getUniqueId());
         if (aniCloudBedWars.getWorkType().equals(WorkType.CREATING)) {
             if (p.isOp()) {
@@ -86,7 +86,7 @@ public class GameController implements Listener {
         if (getCurrentBedWarsGame() != null
                 && getCurrentBedWarsGame().getGameStatus()
                 .equals(BedWarsGameStatus.WAIT_PLAYERS)) {
-            if (getCurrentBedWarsGame().joinToGame(p).equals(OperationResult.SUCCESSFULLY)) {
+            if (getCurrentBedWarsGame().joinToGame(bwPlayer).equals(OperationResult.SUCCESSFULLY)) {
                 aniCloudBedWars.info("Player " + p.getName() + " join to game. Game: " + getCurrentBedWarsGame().getGameID());
             } else {
                 p.kickPlayer("GameFULL"
@@ -107,10 +107,10 @@ public class GameController implements Listener {
                             && AniCloudBedWars.inst().getGameController().getCurrentBedWarsGame().getGameStatus()
                             .equals(BedWarsGameStatus.DISABLED)) {
                         AniCloudBedWars.inst().getGameController()
-                                .startAniCloudBedWarsGame(AniCloudBedWars.inst().getGamesID()
+                                .startAniCloudBedWarsGame(AniCloudBedWars.inst().getMapsID()
                                         .get(new Random()
                                                 .nextInt(AniCloudBedWars.inst()
-                                                        .getGamesID().size() - 1)));
+                                                        .getMapsID().size() - 1)));
                     } else
                         this.cancel();
                 }
@@ -132,7 +132,7 @@ public class GameController implements Listener {
 
     public OperationResult startAniCloudBedWarsGame(String gameID) {
         try {
-            IBedWarsGame bedWarsGame = new BedWarsGame(gameID);
+            IBedWarsGame bedWarsGame = new BedWarsGame(this,new GameMap(gameID, getGameConfigurationFile(gameID)));
             return OperationResult.SUCCESSFULLY.setDescription("Game '" + BedWarsGameSessionID.get() + "' started.");
         } catch (Exception e) {
             aniCloudBedWars.error("Error in start bed wars game.");

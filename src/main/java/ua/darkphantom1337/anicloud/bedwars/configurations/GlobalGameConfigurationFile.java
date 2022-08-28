@@ -2,7 +2,7 @@ package ua.darkphantom1337.anicloud.bedwars.configurations;
 
 import org.bukkit.Location;
 import org.bukkit.plugin.Plugin;
-import ua.darkphantom1337.anicloud.bedwars.enums.AniCloudBedWarsTeamColor;
+import ua.darkphantom1337.anicloud.bedwars.enums.BedWarsTeamColor;
 
 public class GlobalGameConfigurationFile extends DarkYAMLFileAPI {
 
@@ -14,7 +14,7 @@ public class GlobalGameConfigurationFile extends DarkYAMLFileAPI {
     public void onFirstFill() {
         getFileConfiguration().set(getPlugin().getName(), "Filename: " + getFileName() + " || Author: DarkPhantom1337");
         setString("GamePrefix", "[§a§lAniCloudBedWars-GAME]");
-        for (AniCloudBedWarsTeamColor teamColor : AniCloudBedWarsTeamColor.values()){
+        for (BedWarsTeamColor teamColor : BedWarsTeamColor.values()){
             setString("Team." + teamColor.name() + ".Name", teamColor.name().toLowerCase() + "Team");
         }
         setString("GameJoinMessage", "%gamePrefix% -> Игрок %gameJoinPlayer% зашёл в игру." +
